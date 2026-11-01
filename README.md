@@ -1,0 +1,48 @@
+# TanStack Start + Drizzle + Postgres
+
+A full-stack React dev environment that runs entirely in Docker. Node doesn't need to be installed on the host.
+
+## Start
+
+```bash
+cp .env.example .env
+docker compose up
+```
+
+Open <http://localhost:7020>. Startup installs dependencies, applies migrations and runs the Vite dev server with hot reload.
+
+Vite's log says `localhost:3000`, but that's the port inside the container. Use 7020 from the host.
+
+## Everyday commands
+
+Run these from this folder. npm and Node commands go through the `app` container.
+
+| Task | Command |
+| --- | --- |
+| Stop | `docker compose down` |
+| Stop and delete the database | `docker compose down -v` |
+| Add a package | `docker compose exec app npm install <package>` |
+| Type check | `docker compose exec app npm run typecheck` |
+| Create a migration after editing the schema | `docker compose exec app npm run db:generate` |
+| Apply migrations | `docker compose exec app npm run db:migrate` |
+| Browse the data in Drizzle Studio | `docker compose exec app npm run db:studio`, then open <https://local.drizzle.studio> |
+| Open a `psql` shell | `docker compose exec db sh -c 'psql -U "$POSTGRES_USER" "$POSTGRES_DB"'` |
+
+Desktop database tools can connect to `localhost:5432` with the credentials in `.env`.
+
+## How a request flows
+
+| File | Role |
+| --- | --- |
+| `src/routes/index.tsx` | The page: a file-based route with a React component and a data loader |
+| `src/server/notes.ts` | Server functions, which are the API between React and the database |
+| `src/db/client.server.ts` | The Drizzle connection, for server code only |
+| `src/db/schema.ts` | Tables defined in TypeScript, which is the source of truth for migrations |
+| `drizzle/` | Generated SQL migrations; commit these |
+| `src/routeTree.gen.ts` | Generated from `src/routes/`; don't edit it |
+
+## Changing the database
+
+1. Edit `src/db/schema.ts`.
+2. Run `db:generate` and review the new SQL file in `drizzle/`.
+3. Run `db:migrate`. Migrations also run each time the stack starts.

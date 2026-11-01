@@ -1,0 +1,41 @@
+name: tanstack
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      # Postgres 18+ keeps its data in a versioned folder under this path.
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    image: node:24-slim
+    # Matches UID 1000 on the host, so generated files stay owned by you.
+    user: node
+    init: true
+    working_dir: /app
+    # node_modules lives in the bind mount so the editor can read its types.
+    volumes:
+      - .:/app
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    ports:
+      - "127.0.0.1:${APP_PORT:-7020}:3000"
+      - "127.0.0.1:${STUDIO_PORT:-4983}:4983"
+    command: sh -c "npm install --no-audit --no-fund && npm run db:migrate && npm run dev"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
