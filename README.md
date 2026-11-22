@@ -34,12 +34,17 @@ Desktop database tools can connect to `localhost:5432` with the credentials in `
 
 | File | Role |
 | --- | --- |
-| `src/routes/index.tsx` | The page: a file-based route with a React component and a data loader |
-| `src/server/notes.ts` | Server functions, which are the API between React and the database |
+| `src/routes/index.tsx` | The route: loads the notes and renders the view |
+| `src/notes/view.tsx` | The page's markup |
+| `src/notes/viewstate.ts` | A hook holding the form state and actions |
+| `src/notes/endpoints/` | Server functions, one per operation, which are the API between React and the database |
+| `src/notes/models/note.ts` | The `Note` type, re-exported from the Drizzle schema |
 | `src/db/client.server.ts` | The Drizzle connection, for server code only |
 | `src/db/schema.ts` | Tables defined in TypeScript, which is the source of truth for migrations |
 | `drizzle/` | Generated SQL migrations; commit these |
 | `src/routeTree.gen.ts` | Generated from `src/routes/`; don't edit it |
+
+Each UI feature gets its own folder under `src/`, laid out like `notes/`. Routes in `src/routes/` stay thin and render the feature's view.
 
 ## Changing the database
 
