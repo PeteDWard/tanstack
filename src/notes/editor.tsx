@@ -65,6 +65,8 @@ export function NoteEditor({ id, body }: { id: number; body: JSONContent | null 
             type="button"
             title={tool.title}
             aria-pressed={active[tool.name]}
+            // Keeps focus and the cursor in the editor, so typing continues after a click.
+            onMouseDown={(event) => event.preventDefault()}
             onClick={tool.run}
           >
             {tool.label}
