@@ -37,6 +37,7 @@ Desktop database tools can connect to `localhost:5432` with the credentials in `
 | `src/routes/index.tsx` | The route: loads the notes and renders the view |
 | `src/notes/view.tsx` | The page's markup |
 | `src/notes/viewstate.ts` | A hook holding the form state and actions |
+| `src/notes/editor.tsx` | The TipTap rich-text editor for each note's body, which autosaves |
 | `src/notes/endpoints/` | Server functions, one per operation, which are the API between React and the database |
 | `src/notes/models/note.ts` | The `Note` type, re-exported from the Drizzle schema |
 | `src/db/client.server.ts` | The Drizzle connection, for server code only |
