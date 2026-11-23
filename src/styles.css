@@ -19,12 +19,12 @@ form input {
   padding: 0.5rem;
 }
 
-ul {
+main > ul {
   list-style: none;
   padding: 0;
 }
 
-li {
+main > ul > li {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -80,4 +80,8 @@ label {
 
 .note-editor > :last-child {
   margin-bottom: 0;
+}
+
+.note-editor ul {
+  list-style: disc;
 }
