@@ -1,4 +1,4 @@
-# TanStack Start + Drizzle + Postgres
+# TanStack Notes Example
 
 A full-stack React dev environment that runs entirely in Docker. Node doesn't need to be installed on the host.
 
