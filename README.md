@@ -7,8 +7,8 @@ A full-stack React dev environment that runs entirely in Docker. Node doesn't ne
 This is one of three versions of the same notes app, built to compare stacks side by side. Each has the same features (notes with a TipTap rich-text editor that autosaves) and the same React UI layout, with a different back end:
 
 - **TanStack Start + Drizzle** (this repo): TypeScript end to end, with server functions instead of a separate API
-- [ASP.NET Core 10 + Dapper](https://github.com/PeteDWard/dapper): a C# minimal API, with plain SQL migrations applied by DbUp
-- [Plain PHP 8.5 + PDO](https://github.com/PeteDWard/php): no framework, with its own router and migration script
+- [ASP.NET Core 10 + Dapper](https://github.com/PeteDWard/csharp-dapper-notes-example): a C# minimal API, with plain SQL migrations applied by DbUp
+- [Plain PHP 8.5 + PDO](https://github.com/PeteDWard/php-notes-example): no framework, with its own router and migration script
 
 All three run entirely in Docker on Postgres 18.
 
